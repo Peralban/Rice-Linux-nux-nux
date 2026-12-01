@@ -158,6 +158,8 @@ hl.on("hyprland.start", function()
     -- (gapplication action) instead of ~200 ms of Python and GTK start-up
     hl.exec_cmd(scripts .. "/HyprDuo.py --daemon")
     hl.exec_cmd(scripts .. "/HyprWhale.py --daemon")
+    -- a Switch 2 controller shown to emulators as an Xbox pad; idle without one
+    hl.exec_cmd(scripts .. "/SwitchPad.py")
 end)
 
 --------------------------------------------------------------------------

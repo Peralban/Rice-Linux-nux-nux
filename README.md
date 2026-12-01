@@ -284,6 +284,27 @@ read, so a layout set there was gone at the next reload. Screens unplugged at
 save time keep their entries, and positions are never shifted back to 0,0 —
 moving only the plugged screens would land them on top of an absent one.
 
+### SwitchPad
+
+A Switch 2 Pro Controller on USB sends nothing until it is sent an init
+sequence. SDL 3.4 knows it; Eden 0.2.x ships its own SDL2 inside the AppImage
+and does not. `SwitchPad.py` bridges the two: it opens the controller with the
+system's SDL 3 (through `ctypes`, nothing to install), which initialises it,
+and republishes it through uinput as a *Microsoft X-Box 360 pad* — the exact
+ids and codes of the xpad driver, so SDL2 in any emulator maps it on its own.
+The virtual pad exists only while the controller is plugged in. Motion and
+rumble are not carried: an Xbox 360 pad has neither.
+
+Hyprland starts it at login; it waits on SDL's event queue and costs nothing
+until a controller appears. At rest a stick trembles by up to ~4 %: under 3 %
+it reads as centred, and those events are dropped before any work is done
+(~500 a second otherwise).
+
+It needs `system/controllers/70-switch2-controllers.rules`: `uaccess` on the
+controller's USB and hidraw nodes (SDL sends the init over both), and on
+`/dev/uinput` — which lets the session's programs create virtual input
+devices, as Steam's `steam-devices` rules do.
+
 ---
 
 ## Shortcuts
@@ -414,6 +435,9 @@ spicetify backup apply
 
 # The login screen: outside $HOME, needs root
 ~/.rice-repo/system/sddm/install-sddm.sh
+
+# Switch 2 controllers for emulators (SwitchPad): udev access, needs root
+sudo ~/.rice-repo/system/controllers/install-controllers.sh
 ```
 
 In Vesktop, enable `matugen.css` under **Settings → Themes**. In Helium, set the

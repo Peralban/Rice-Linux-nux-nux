@@ -1,0 +1,18 @@
+# Nintendo Switch 2 controllers, for SwitchPad (config/hypr/scripts/SwitchPad.py).
+#
+# A Switch 2 Pro Controller on USB stays silent until it is sent an init
+# sequence, over a USB bulk interface (libusb) and its HID interface (hidraw).
+# SDL 3.4 knows the sequence; it needs both nodes, which are root's by
+# default. `uaccess` hands them to whoever is logged in at the seat, and only
+# while they are -- the way systemd-logind already does for sound and video.
+# (uaccess only works in rules numbered before 73, hence the 70.)
+#
+#   2069  Switch 2 Pro Controller
+#   2073  Switch 2 GameCube controller (NSO)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="2069|2073", TAG+="uaccess"
+KERNEL=="hidraw*", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="2069|2073", TAG+="uaccess"
+
+# SwitchPad shows the controller to games as a standard pad through uinput.
+# This lets the logged-in user's programs create virtual input devices --
+# what Steam's own steam-devices rules grant too.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
