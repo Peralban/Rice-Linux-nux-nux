@@ -344,7 +344,7 @@ music playing.
 | `Super + Shift + D` | Displays |
 | `Super + Shift + B` | Bluetooth |
 | `Super + J` | Jellyfin |
-| `Super + Shift + P` | ArtCraft |
+| `Super + Shift + P` | ArtCraft Launcher |
 | `Super + C` | Colour picker |
 | `Super + N` | Open / hide the notes |
 | `Super + Shift + N` | Open / close the notch |
@@ -442,6 +442,9 @@ sudo ~/.rice-repo/system/controllers/install-controllers.sh
 
 # ArtCraft, patched for Hyprland (one title bar, top bar fits a tiled window)
 cd ~/.rice-repo/system/aur/artcraft && makepkg -sir
+
+# ArtCraft Launcher (Craft Apps): official signed pacman repo, key fingerprint checked
+sudo ~/.rice-repo/system/artcraft/install-artcraft-repo.sh
 ```
 
 In Vesktop, enable `matugen.css` under **Settings → Themes**. In Helium, set the
@@ -479,6 +482,7 @@ docs/screens/                  the screenshots above
 
 system/
 ├── aur/artcraft/              AUR PKGBUILD + patch: no GTK title bar, narrow-window top bar
+├── artcraft/                  ArtCraft's pacman repo + the Launcher
 ├── controllers/               udev access for the Switch 2 controllers
 └── sddm/                      login screen, mirrors the lock screen
 ```
