@@ -440,9 +440,6 @@ spicetify backup apply
 # Switch 2 controllers for emulators (SwitchPad): udev access, needs root
 sudo ~/.rice-repo/system/controllers/install-controllers.sh
 
-# ArtCraft, patched for Hyprland (one title bar, top bar fits a tiled window)
-cd ~/.rice-repo/system/aur/artcraft && makepkg -sir
-
 # ArtCraft Launcher (Craft Apps): official signed pacman repo, key fingerprint checked
 sudo ~/.rice-repo/system/artcraft/install-artcraft-repo.sh
 ```
@@ -481,7 +478,6 @@ config/
 docs/screens/                  the screenshots above
 
 system/
-├── aur/artcraft/              AUR PKGBUILD + patch: no GTK title bar, narrow-window top bar
 ├── artcraft/                  ArtCraft's pacman repo + the Launcher
 ├── controllers/               udev access for the Switch 2 controllers
 └── sddm/                      login screen, mirrors the lock screen
