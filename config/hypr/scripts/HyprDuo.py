@@ -878,6 +878,8 @@ class Duo(Adw.ApplicationWindow):
         self.height = None
         self.shape = None
         self.set_tab(tab)
+        if self.snap is not None:
+            self._show(force=True)     # the header too: the lock follows `pinned`
         self.present()
 
     # -- reading the state -------------------------------------------------
@@ -1386,7 +1388,12 @@ class Duo(Adw.ApplicationWindow):
         return GLib.SOURCE_REMOVE
 
     def _refit(self):
+        """On every map. The monitor is read again here, not once for the
+        session: the popup is resident now, and a screen plugged in since --
+        or the bar clicked on another one -- had it placed by a stale
+        geometry, outside every screen, where it opened unseen."""
         self.height = None
+        self.screen = None
         if self.pinned:
             pin_on_top()
         return self._fit()
