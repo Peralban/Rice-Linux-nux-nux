@@ -344,6 +344,7 @@ music playing.
 | `Super + Shift + D` | Displays |
 | `Super + Shift + B` | Bluetooth |
 | `Super + J` | Jellyfin |
+| `Super + Shift + P` | ArtCraft |
 | `Super + C` | Colour picker |
 | `Super + N` | Open / hide the notes |
 | `Super + Shift + N` | Open / close the notch |
