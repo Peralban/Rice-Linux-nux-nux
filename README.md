@@ -442,6 +442,9 @@ sudo ~/.rice-repo/system/controllers/install-controllers.sh
 
 # ArtCraft Launcher (Craft Apps): official signed pacman repo, key fingerprint checked
 sudo ~/.rice-repo/system/artcraft/install-artcraft-repo.sh
+
+# Wi-Fi power saving off (MT7922 on a mesh), applied without reconnecting
+sudo ~/.rice-repo/system/network/install-network.sh
 ```
 
 In Vesktop, enable `matugen.css` under **Settings → Themes**. In Helium, set the
@@ -480,6 +483,7 @@ docs/screens/                  the screenshots above
 system/
 ├── artcraft/                  ArtCraft's pacman repo + the Launcher
 ├── controllers/               udev access for the Switch 2 controllers
+├── network/                   NetworkManager drop-ins: Wi-Fi power saving off
 └── sddm/                      login screen, mirrors the lock screen
 ```
 
@@ -688,6 +692,20 @@ everything in it — the album art most visibly — sat a pixel low. The box ask
 for the height minus the border on both sides.
 
 ### The rest of the system
+
+**A mesh of repeaters on one SSID needs a calmer client.** Three access points
+broadcast `Freebox-0B65D1` on the same channels (36 and 6). The MT7922, with
+power saving on, missed authentication replies from the nearest one ("timed
+out"), fell back to a far one, and the mesh then steered it away again
+(`reason=12`): a reassociation every few minutes, sometimes onto 2.4 GHz. Each
+one also drops AirDrop, which shares the radio and must sit on the station's
+channel. Power saving goes off (`system/network/`), and the Wi-Fi profiles for
+that SSID are locked to 5 GHz (`nmcli connection modify … 802-11-wireless.band
+a`): every node is on channel 36 there, so roaming no longer moves the channel.
+Profiles live in `/etc/NetworkManager/system-connections` with the key, so they
+stay out of the repository. iwd would roam better but creates and deletes the
+phy's interfaces itself, and the AirDrop stack is built around NetworkManager
+and wpa_supplicant.
 
 **A setting read once at startup is not a setting.** The language file is
 shared by the notch, HyprWhale and HyprSettings, and the first two read it only
